@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berufsbilder vergleichen</title>
+<meta name="claude:search" content="Interaktives Arbeitsblatt für den Unterricht zum Thema Berufe im Wandel. Schülerinnen und Schüler sortieren Tätigkeiten nach Mensch oder Maschine, recherchieren einen Beruf, ergänzen einen Lückentext und erhalten am Ende einen Steckbrief zum Kopieren. Fünf Schritte mit Timer, optimiert für Tablets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#4a5560,#a7bdb1);--g:#00a862;--gd:light-dark(#007a47,#3fd18f);--mist:light-dark(#eafaf2,#0f2419);--line:light-dark(#cfe3d8,#24402f);--red:light-dark(#c62f3a,#ff7b84);--card:light-dark(#ffffff,#0c1c14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:2px solid var(--g);background:var(--card);padding:8px 16px;cursor:pointer;font-weight:600}
+button.p{background:var(--g);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+textarea,input[type=text],select{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);min-height:44px}
+textarea{min-height:96px;resize:vertical}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff;padding:20px 16px 0}
+.hw{max-width:980px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:6px 0 0;font-size:17px;opacity:.95}
+.timer{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.18);border-radius:14px;padding:8px 10px 8px 16px}
+.timer b{font:700 34px/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer button{border-color:#fff;background:#fff;color:#005c36}
+.timer.over b{color:#ffe1e1}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin-top:18px}
+nav button{border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.22);color:#fff;padding:10px 6px;text-align:left;line-height:1.2;font-size:14px}
+nav button span{display:block;font-size:12px;opacity:.85;font-weight:400}
+nav button[aria-current=step]{background:var(--bg);color:var(--ink)}
+nav button.done::after{content:" ✓"}
+@media(max-width:600px){nav button{font-size:12px;padding:8px 4px}nav button span{display:none}}
+</style>
+<header>
+<div class="hw">
+<div class="top">
+<div><h1>Berufsbilder vergleichen</h1><p>Was ändert sich durch neue Technik konkret in einzelnen Berufen?</p></div>
+<div class="timer" id="timer"><b id="clock">30:00</b><button id="tbtn" type="button">Start</button></div>
+</div>
+<nav id="nav" aria-label="Schritte"></nav>
+</div>
+</header>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+section{display:none}
+section.on{display:block}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:6px}
+.head h2{font-size:clamp(26px,4vw,34px)}
+.min{color:var(--gd);font-weight:600}
+.task{background:var(--mist);border-left:6px solid var(--g);border-radius:10px;padding:12px 16px;margin:10px 0 18px}
+.task p{margin:4px 0}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+label{font-weight:600;display:block;margin:16px 0 6px}
+label small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:600}
+.fb.ok{background:var(--mist);color:var(--gd)}
+.fb.no{background:light-dark(#fdeced,#2a1214);color:var(--red)}
+</style>
+<main>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.c{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.c p{margin:0 0 10px;font-weight:600}
+.c .ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c .ch button{font-weight:600;border-color:var(--line)}
+.c .ch button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.c .ex{margin:10px 0 0;font-size:15px;font-weight:400}
+.c.right{border-color:var(--g)}
+.c.wrong{border-color:var(--red)}
+.c.right .ex::before{content:"Richtig. ";font-weight:700;color:var(--gd)}
+.c.wrong .ex::before{content:"Nicht ganz. ";font-weight:700;color:var(--red)}
+</style>
+<section id="s1">
+<div class="head"><h2>1 · Mensch oder Maschine?</h2><span class="min">ca. 4 Minuten</span></div>
+<div class="task"><p>Lies die Tätigkeiten. Entscheide jeweils: Kann eine Maschine oder ein Computerprogramm das heute schon gut übernehmen, oder bleibt es eher beim Menschen?</p><p>Tippe danach auf „Überprüfen“ und lies die Erklärungen.</p></div>
+<div class="cards" id="cards"></div>
+<div id="fb1"></div>
+<div class="foot"><span></span><span style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="check1">Überprüfen</button><button type="button" class="p" data-go="2">Weiter</button></span></div>
+</section>
+<style>
+.wf{display:grid;gap:10px}
+.wf .c p{margin:0 0 10px}
+.wf .ch{grid-template-columns:1fr 1fr}
+</style>
+<section id="s2">
+<div class="head"><h2>2 · Wahr oder falsch?</h2><span class="min">ca. 3 Minuten</span></div>
+<div class="task"><p>Lies die Aussagen über den technologischen Wandel. Entscheide: wahr oder falsch? Tippe dann auf „Überprüfen“.</p></div>
+<div class="wf" id="wf"></div>
+<div id="fb2"></div>
+<div class="foot"><button type="button" data-go="1">Zurück</button><span style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="check2">Überprüfen</button><button type="button" class="p" data-go="3">Weiter</button></span></div>
+</section>
+
+
+<style>
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0 4px}
+.links a{display:block;border:2px solid var(--g);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none;background:var(--card)}
+.links a b{display:block;color:var(--gd)}
+.links a span{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 18px}
+.pct{display:flex;align-items:center;gap:14px}
+.pct input{flex:1;accent-color:var(--g);height:44px}
+.pct output{font:700 32px/1 "Space Grotesk",sans-serif;min-width:3.4ch;text-align:right;color:var(--gd)}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--g);width:0}
+</style>
+<section id="s3">
+<div class="head"><h2>3 · Recherche zu einem Beruf</h2><span class="min">ca. 9 Minuten</span></div>
+<div class="task"><p>Wähle einen Beruf aus. Recherchiere im BERUFENET und im Job-Futuromat. Fülle dann die Felder aus.</p><p>Stichpunkte reichen.</p></div>
+<label for="beruf">Mein Beruf</label>
+<select id="beruf" data-k="beruf">
+<option value="">Bitte auswählen …</option>
+<option>Kfz-Mechatroniker/in</option>
+<option>Kaufmann/Kauffrau im Einzelhandel</option>
+<option>Medizinische/r Fachangestellte/r</option>
+<option>Landwirt/in</option>
+<option>Industriemechaniker/in</option>
+<option value="eigen">Mein eigener Wunschberuf</option>
+</select>
+<div id="eigenBox" hidden><label for="eigen">Name meines Wunschberufs</label><input type="text" id="eigen" data-k="eigen" autocomplete="off"></div>
+<div class="links">
+<a href="https://web.arbeitsagentur.de/berufenet/" target="_blank" rel="noopener"><b>BERUFENET öffnen</b><span>Tätigkeiten, Ausbildung, Anforderungen (Bundesagentur für Arbeit)</span></a>
+<a href="https://job-futuromat.iab.de/" target="_blank" rel="noopener"><b>Job-Futuromat öffnen</b><span>Wie viel könnten Maschinen schon heute übernehmen? (IAB)</span></a>
+</div>
+<div class="grid2">
+<div><label for="frueher">Tätigkeiten früher<small>Wie wurde die Arbeit ohne moderne Technik erledigt?</small></label><textarea id="frueher" data-k="frueher"></textarea></div>
+<div><label for="heute">Tätigkeiten heute<small>Was macht man in dem Beruf heute?</small></label><textarea id="heute" data-k="heute"></textarea></div>
+<div><label for="technik">Neue Technik im Beruf<small>Welche Geräte, Programme oder Maschinen werden genutzt?</small></label><textarea id="technik" data-k="technik"></textarea></div>
+<div><label for="anf">Neue Anforderungen<small>Was muss man heute zusätzlich können?</small></label><textarea id="anf" data-k="anf"></textarea></div>
+</div>
+<label for="pct">Automatisierungspotenzial laut Job-Futuromat<small>Stelle den Wert ein, den der Job-Futuromat für deinen Beruf anzeigt.</small></label>
+<div class="pct"><input type="range" id="pct" data-k="pct" min="0" max="100" step="1" value="0"><output id="pctOut">0 %</output></div>
+<div class="bar"><i id="pctBar"></i></div>
+<div class="foot"><button type="button" data-go="2">Zurück</button><button type="button" class="p" data-go="4">Weiter</button></div>
+</section>
+
+<style>
+.add{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+.add div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.col{border-radius:14px;padding:12px 14px;min-height:150px}
+.col h3{font-size:20px;margin-bottom:8px}
+.col.m{background:light-dark(#eef1f5,#141c24)}
+.col.h{background:var(--mist)}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.col li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:10px;padding:6px 6px 6px 12px}
+.col li button{min-height:36px;min-width:44px;padding:4px 10px;border-color:var(--line);font-size:14px}
+.col .empty{color:var(--mute);font-size:15px}
+</style>
+<section id="s4">
+<div class="head"><h2>4 · Tätigkeiten sortieren</h2><span class="min">ca. 4 Minuten</span></div>
+<div class="task"><p>Schreibe Tätigkeiten aus deinem Beruf auf und sortiere sie: Was könnte eine Maschine übernehmen, was bleibt beim Menschen?</p><p>Finde mindestens zwei Tätigkeiten für jede Seite.</p></div>
+<div class="add">
+<input type="text" id="act" placeholder="z. B. Termine vergeben" autocomplete="off" aria-label="Tätigkeit">
+<div><button type="button" id="addM">→ Maschine</button><button type="button" id="addH">→ Mensch</button></div>
+</div>
+<div class="cols">
+<div class="col m"><h3>Könnte eine Maschine übernehmen</h3><ul id="listM"></ul></div>
+<div class="col h"><h3>Bleibt beim Menschen</h3><ul id="listH"></ul></div>
+</div>
+<label for="warum">Warum bleiben diese Tätigkeiten beim Menschen?</label>
+<textarea id="warum" data-k="warum"></textarea>
+<div class="foot"><button type="button" data-go="3">Zurück</button><button type="button" class="p" data-go="5">Weiter</button></div>
+</section>
+<style>
+.story{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px}
+.story p{margin:6px 0}
+.who{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 14px;align-items:center;margin-top:8px}
+@media(max-width:600px){.who{grid-template-columns:minmax(0,1fr)}.who b{margin-top:8px}}
+.who select.r{border-color:var(--g)}
+.who select.f{border-color:var(--red)}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts label{margin:0;font-weight:400;display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--g);background:var(--mist)}
+.opts input{width:22px;height:22px;accent-color:var(--g);flex:none}
+</style>
+<section id="s5">
+<div class="head"><h2>5 · Fallbeispiel: Die neue Kasse</h2><span class="min">ca. 4 Minuten</span></div>
+<div class="story">
+<p><b>Frau Yilmaz arbeitet seit 18 Jahren als Kassiererin in einem Supermarkt.</b> Der Markt stellt die Hälfte der Kassen auf Selbstbedienung um. Die Filialleitung sagt: „Niemand wird entlassen, aber die Aufgaben ändern sich.“ Frau Yilmaz soll künftig an den Selbstbedienungskassen helfen, Ware bestellen und Kundinnen und Kunden beraten.</p>
+<p style="font-size:14px;color:var(--mute)">Ausgedachtes Fallbeispiel</p>
+</div>
+<label>a) Wer hat welches Interesse? Ordne zu.</label>
+<div class="who" id="who"></div>
+<div id="fb5a"></div>
+<p style="margin-top:10px"><button type="button" id="check5">Zuordnung prüfen</button></p>
+<label>b) Was sollte Frau Yilmaz jetzt tun? Wähle alles aus, was du für sinnvoll hältst.</label>
+<div class="opts" id="opts"></div>
+<label for="fallbegr">c) Begründe deine Auswahl. Welche Folgen hat die neue Technik für Frau Yilmaz?</label>
+<textarea id="fallbegr" data-k="fallbegr"></textarea>
+<div class="foot"><button type="button" data-go="4">Zurück</button><button type="button" class="p" data-go="6">Weiter</button></div>
+</section>
+
+
+<style>
+.gap{font-size:19px;line-height:2.3;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.gap select{width:auto;display:inline-block;min-height:40px;padding:4px 8px;margin:0 2px;font-weight:600}
+.gap select.r{border-color:var(--g)}
+.gap select.f{border-color:var(--red)}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.scale label{margin:0;font-weight:600;font-size:14px;text-align:center;border:2px solid var(--line);border-radius:10px;padding:10px 4px;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale input:checked+span{color:#fff}
+.scale label:has(input:checked){background:var(--g);border-color:var(--g);color:#fff}
+.scale label:has(input:focus-visible){outline:3px solid var(--gd);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:4px}
+</style>
+<section id="s6">
+<div class="head"><h2>6 · Regel und Urteil</h2><span class="min">ca. 4 Minuten</span></div>
+<div class="task"><p>a) Ergänze die Regel, indem du die richtigen Wörter auswählst. Tippe dann auf „Regel prüfen“.</p><p>b) Beurteile deinen Beruf: Wird er durch Technik eher ergänzt oder eher ersetzt?</p></div>
+<div class="gap" id="gap"></div>
+<div id="fb4"></div>
+<p style="margin-top:12px"><button type="button" id="check4">Regel prüfen</button></p>
+<label>Mein Beruf wird durch neue Technik …</label>
+<div class="scale" id="scale"></div>
+<label for="begr">Begründung<small>Nutze deine Ergebnisse aus Schritt 3 und 4.</small></label>
+<textarea id="begr" data-k="begr"></textarea>
+<div class="foot"><button type="button" data-go="5">Zurück</button><button type="button" class="p" data-go="7">Zum Steckbrief</button></div>
+</section>
+
+<style>
+.sb{border:3px solid var(--g);border-radius:18px;overflow:hidden;background:var(--card)}
+.sb .t{background:var(--g);color:#fff;padding:16px 18px}
+.sb .t h3{font-size:clamp(24px,4vw,32px)}
+.sb .t p{margin:4px 0 0}
+.sb dl{margin:0;padding:6px 18px 14px;display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:0 16px}
+.sb dt,.sb dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.sb dt{font-weight:600;color:var(--gd)}
+.sb dd{white-space:pre-wrap}
+.sb dd.miss{color:var(--red);font-style:italic}
+@media(max-width:600px){.sb dl{grid-template-columns:minmax(0,1fr)}.sb dt{border:0;padding-bottom:0}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.modal div{background:var(--bg);border-radius:16px;padding:20px;max-width:420px}
+.modal p{margin:0 0 14px}
+</style>
+<section id="s7">
+<div class="head"><h2>7 · Mein Steckbrief</h2><span class="min">ca. 2 Minuten</span></div>
+<div class="task"><p>Dein Steckbrief wird aus deinen Eingaben erstellt. Prüfe ihn und ergänze fehlende Felder in den vorherigen Schritten.</p><p>Gib ihn dann so ab, wie es deine Lehrkraft sagt: als Screenshot oder über „Steckbrief kopieren“.</p></div>
+<div class="sb" id="sb"></div>
+<div class="acts"><button type="button" class="p" id="copy">Steckbrief kopieren</button><button type="button" data-go="6">Zurück</button><button type="button" data-go="8">Zusatzaufgaben</button><button type="button" id="reset">Alles löschen</button></div>
+<div id="fb5"></div>
+</section>
+<style>
+.match{display:grid;gap:10px}
+.match .c p{margin:0 0 8px;font-weight:400}
+.match .c b{display:block;margin-bottom:4px}
+.match select.r{border-color:var(--g)}
+.match select.f{border-color:var(--red)}
+</style>
+<section id="s8">
+<div class="head"><h2>Zusatz · Für Schnelle</h2><span class="min">wenn du fertig bist</span></div>
+<div class="task"><p>Du bist mit deinem Steckbrief fertig? Dann bearbeite diese Zusatzaufgaben.</p></div>
+<h3 style="font-size:22px;margin-top:6px">A) Neue Berufe durch neue Technik</h3>
+<p>Durch Digitalisierung sind auch neue Ausbildungsberufe entstanden. Ordne jeder Beschreibung den passenden Beruf zu.</p>
+<div class="match" id="match"></div>
+<div id="fb8"></div>
+<p style="margin-top:10px"><button type="button" id="check8">Zuordnung prüfen</button></p>
+<label for="neuint">Welcher dieser Berufe interessiert dich am meisten? Warum?</label>
+<textarea id="neuint" data-k="neuint"></textarea>
+<h3 style="font-size:22px;margin-top:26px">B) Interview vorbereiten</h3>
+<label for="interview">Stell dir vor, du triffst eine Person, die seit 25 Jahren in deinem Beruf aus Schritt 3 arbeitet. Schreibe drei Fragen auf, die du ihr zum Wandel ihres Berufs stellen würdest.</label>
+<textarea id="interview" data-k="interview" placeholder="1. &#10;2. &#10;3. "></textarea>
+<h3 style="font-size:22px;margin-top:26px">C) Mein Beruf im Jahr 2040</h3>
+<label for="z2040">Beschreibe einen Arbeitstag in deinem Beruf im Jahr 2040. Welche Technik nutzt du? Was machst du selbst?</label>
+<textarea id="z2040" data-k="z2040" style="min-height:140px"></textarea>
+<div class="foot"><button type="button" data-go="7">Zurück zum Steckbrief</button><span></span></div>
+</section>
+
+
+<div class="modal" id="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="mq"><p id="mq">Wirklich alle Eingaben löschen? Das kann nicht rückgängig gemacht werden.</p><div style="display:flex;gap:10px;padding:0;background:none"><button type="button" class="p" id="yes">Ja, löschen</button><button type="button" id="no">Abbrechen</button></div></div></div>
+</main>
+
+<script>
+{
+const KEY='berufsbilder-v2';
+const steps=[['Mensch oder Maschine?','4 min'],['Wahr oder falsch?','3 min'],['Recherche','9 min'],['Sortieren','4 min'],['Fallbeispiel','4 min'],['Regel und Urteil','4 min'],['Steckbrief','2 min'],['Zusatz','für Schnelle']];
+const wf=[
+['Die meisten Berufe verschwinden durch neue Technik nicht, sondern verändern sich.',1,'Meist fallen einzelne Tätigkeiten weg und neue kommen dazu. Nur wenige Berufe verschwinden ganz, z. B. der Schriftsetzer.'],
+['Nur Berufe ohne Ausbildung sind von Automatisierung betroffen.',0,'Auch Fachkräfte sind betroffen, z. B. in der Buchhaltung oder in der Industrie, wenn sie viele Routineaufgaben haben.'],
+['Durch neue Technik entstehen auch neue Berufe.',1,'Beispiele sind Fachinformatiker/in oder Kaufmann/-frau im E-Commerce.'],
+['Wer eine Ausbildung abgeschlossen hat, muss danach nichts Neues mehr lernen.',0,'Technik verändert sich ständig. Weiterbildung gehört heute zu fast jedem Beruf.'],
+['Wenn ein Computer eine Tätigkeit übernehmen könnte, wird sie auch sofort ersetzt.',0,'Ob eine Maschine wirklich eingesetzt wird, hängt auch von Kosten, Gesetzen und den Wünschen der Kundschaft ab.'],
+['Tätigkeiten mit viel Kontakt zu Menschen sind schwerer zu automatisieren.',1,'Beraten, Pflegen, Trösten oder Verhandeln erfordern Einfühlungsvermögen.']];
+const who=[['Filialleitung',0],['Kundinnen und Kunden',1],['Frau Yilmaz',2],['Betriebsrat',3]];
+const whoO=['Kosten sparen und Personal für andere Aufgaben einsetzen','Schneller bezahlen und kürzer anstehen','Den Arbeitsplatz behalten und sinnvolle Aufgaben haben','Mitbestimmen und Weiterbildung für die Beschäftigten durchsetzen'];
+const opts=['Eine Schulung für die neuen Aufgaben machen','Sich vom Betriebsrat beraten lassen','Mit der Filialleitung über ihre Wünsche sprechen','Sich bei der Agentur für Arbeit über Weiterbildungen informieren','Abwarten und nichts unternehmen','Sofort kündigen'];
+const jobs=[['Kaufmann/-frau im E-Commerce','Betreut Onlineshops, plant Online-Werbung und wertet Verkaufsdaten aus.'],['Fachinformatiker/in','Entwickelt Software oder richtet Computernetzwerke ein und betreut sie.'],['Mediengestalter/in Digital und Print','Gestaltet Webseiten, Plakate und Flyer am Computer.'],['Mechatroniker/in','Baut und wartet Anlagen, in denen Mechanik, Elektronik und Software zusammenarbeiten.'],['Kaufmann/-frau für Digitalisierungsmanagement','Hilft Unternehmen dabei, ihre Arbeitsabläufe zu digitalisieren.']];
+const jobOrder=[2,4,0,3,1];
+const items=[
+['Preise an der Kasse erfassen','m','Ein Scanner liest den Strichcode. Der Ablauf ist immer gleich.'],
+['Eine ängstliche Patientin vor der Blutabnahme beruhigen','h','Dafür braucht man Einfühlungsvermögen und muss auf die Person eingehen.'],
+['Rechnungen nach einer Vorlage erstellen','m','Software erledigt Aufgaben mit festen Regeln schnell und fehlerarm.'],
+['Einen Wasserrohrbruch in einem alten Haus reparieren','h','Jede Baustelle ist anders. Handarbeit in wechselnden Situationen ist für Maschinen schwer.'],
+['Den Fehlerspeicher eines Autos auslesen','m','Das macht ein Diagnosegerät. Der Mensch entscheidet danach über die Reparatur.'],
+['Pakete im Lager nach Postleitzahl sortieren','m','Sortieranlagen lesen Etiketten und sortieren automatisch.'],
+['Ein weinendes Kind in der Kita trösten','h','Trost braucht Nähe und Gefühl. Das kann keine Maschine ersetzen.'],
+['Zahlen aus Formularen in eine Tabelle übertragen','m','Programme können Texte erkennen und Daten automatisch übertragen.'],
+['Kühe melken','m','Überraschend: Viele Höfe nutzen Melkroboter, die Kühe kommen selbstständig dorthin.'],
+['Ein krankes Tier untersuchen und behandeln','h','Jeder Fall ist anders. Erfahrung und Entscheidungen bleiben beim Menschen.']];
+const gaps=[['Maschinen übernehmen besonders häufig Tätigkeiten, die sich oft',['wiederholen','verändern','unterscheiden'],0],['und nach festen',['Regeln','Gefühlen','Zufällen'],0],['ablaufen. Beim Menschen bleiben vor allem Tätigkeiten, bei denen man',['Einfühlungsvermögen','Rechengeschwindigkeit','Ausdauer'],0],['braucht,',['kreativ','schnell','pünktlich'],0],['sein muss oder auf',['wechselnde','gleiche','einfache'],0],['Situationen reagieren muss.',null]];
+const scaleL=['klar ergänzt','eher ergänzt','teils, teils','eher ersetzt','klar ersetzt'];
+
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.s1=S.s1||{};S.wf=S.wf||{};S.who=S.who||{};S.opts=S.opts||[];S.jm=S.jm||{};S.M=S.M||[];S.H=S.H||[];S.g=S.g||{};S.step=S.step||1;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Navigation
+function nav(){
+  $('nav').innerHTML=steps.map((s,i)=>`<button type="button" data-go="${i+1}" ${S.step==i+1?'aria-current="step"':''} class="${done(i+1)?'done':''}">${i+1}. ${s[0]}<span>${s[1]}</span></button>`).join('');
+}
+function done(n){
+  if(n==1)return Object.keys(S.s1).length==items.length;
+  if(n==2)return Object.keys(S.wf).length==wf.length;
+  if(n==3)return !!(S.beruf&&S.heute&&S.anf);
+  if(n==4)return S.M.length>=2&&S.H.length>=2;
+  if(n==5)return S.opts.length>0&&!!S.fallbegr;
+  if(n==6)return !!(S.urteil&&S.begr);
+  if(n==8)return !!(S.neuint&&S.interview);
+  return false;
+}
+function go(n){S.step=n;save();document.querySelectorAll('main section').forEach((s,i)=>s.classList.toggle('on',i+1==n));nav();if(n==7)steckbrief();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+
+// Schritt 1
+function cards(){
+  $('cards').innerHTML=items.map((it,i)=>`<div class="c" id="c${i}"><p>${it[0]}</p><div class="ch"><button type="button" data-i="${i}" data-v="m" aria-pressed="${S.s1[i]=='m'}">Maschine</button><button type="button" data-i="${i}" data-v="h" aria-pressed="${S.s1[i]=='h'}">Mensch</button></div><p class="ex" hidden>${it[2]}</p></div>`).join('');
+}
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;S.s1[b.dataset.i]=b.dataset.v;save();cards();if(S.checked1)check1();nav()});
+function check1(){
+  const n=Object.keys(S.s1).length;
+  if(n<items.length){$('fb1').innerHTML=`<p class="fb no">Du hast erst ${n} von ${items.length} Tätigkeiten eingeordnet.</p>`;return}
+  S.checked1=true;save();let r=0;
+  items.forEach((it,i)=>{const c=$('c'+i),ok=S.s1[i]==it[1];if(ok)r++;c.classList.toggle('right',ok);c.classList.toggle('wrong',!ok);c.querySelector('.ex').hidden=false});
+  S.score1=r;save();
+  $('fb1').innerHTML=`<p class="fb ok">${r} von ${items.length} richtig. Welche Gemeinsamkeit haben die Tätigkeiten, die Maschinen übernehmen können?</p>`;
+}
+$('check1').addEventListener('click',check1);
+
+// Textfelder
+document.querySelectorAll('[data-k]').forEach(el=>{
+  if(S[el.dataset.k]!=null)el.value=S[el.dataset.k];
+  el.addEventListener('input',()=>{S[el.dataset.k]=el.value;save();if(el.id=='pct')pct();if(el.id=='beruf')eigen();nav()});
+});
+function pct(){const v=+$('pct').value;$('pctOut').textContent=v+' %';$('pctBar').style.width=v+'%'}
+function eigen(){$('eigenBox').hidden=$('beruf').value!='eigen'}
+pct();eigen();
+
+// Schritt 2: Wahr oder falsch
+function wfR(){
+  $('wf').innerHTML=wf.map((w,i)=>`<div class="c" id="w${i}"><p>${w[0]}</p><div class="ch"><button type="button" data-w="${i}" data-v="1" aria-pressed="${S.wf[i]==='1'}">wahr</button><button type="button" data-w="${i}" data-v="0" aria-pressed="${S.wf[i]==='0'}">falsch</button></div><p class="ex" hidden>${w[2]}</p></div>`).join('');
+}
+$('wf').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;S.wf[b.dataset.w]=b.dataset.v;save();wfR();if(S.checked2)check2();nav()});
+function check2(){
+  const n=Object.keys(S.wf).length;
+  if(n<wf.length){$('fb2').innerHTML=`<p class="fb no">Du hast erst ${n} von ${wf.length} Aussagen beurteilt.</p>`;return}
+  S.checked2=true;let r=0;
+  wf.forEach((w,i)=>{const c=$('w'+i),ok=+S.wf[i]===w[1];if(ok)r++;c.classList.toggle('right',ok);c.classList.toggle('wrong',!ok);c.querySelector('.ex').hidden=false});
+  S.score2=r;save();
+  $('fb2').innerHTML=`<p class="fb ${r==wf.length?'ok':'no'}">${r} von ${wf.length} richtig.</p>`;
+}
+$('check2').addEventListener('click',check2);
+wfR();if(S.checked2)check2();
+
+// Schritt 5: Fallbeispiel
+$('who').innerHTML=who.map((w,i)=>`<b>${w[0]}</b><select data-who="${i}" aria-label="Interesse von ${w[0]}"><option value="">Bitte auswählen …</option>${whoO.map((o,j)=>`<option value="${j}" ${S.who[i]==String(j)?'selected':''}>${o}</option>`).join('')}</select>`).join('');
+$('who').addEventListener('change',e=>{const s=e.target;S.who[s.dataset.who]=s.value;s.classList.remove('r','f');save()});
+$('check5').addEventListener('click',()=>{
+  let r=0;document.querySelectorAll('#who select').forEach(s=>{const ok=s.value!==''&&+s.value===who[s.dataset.who][1];if(ok)r++;s.classList.toggle('r',ok);s.classList.toggle('f',!ok)});
+  S.score5=r;save();
+  $('fb5a').innerHTML=r==who.length?'<p class="fb ok">Alles richtig. Jede Gruppe verfolgt eigene Interessen.</p>':`<p class="fb no">${r} von ${who.length} richtig. Überlege bei den rot markierten noch einmal.</p>`;
+});
+$('opts').innerHTML=opts.map((o,i)=>`<label><input type="checkbox" value="${i}" ${S.opts.includes(i)?'checked':''}><span>${o}</span></label>`).join('');
+$('opts').addEventListener('change',()=>{S.opts=[...document.querySelectorAll('#opts input:checked')].map(x=>+x.value);save();nav()});
+
+// Zusatz: Neue Berufe
+$('match').innerHTML=jobOrder.map(j=>`<div class="c"><b>Beschreibung</b><p>${jobs[j][1]}</p><select data-j="${j}" aria-label="Beruf zur Beschreibung"><option value="">Beruf auswählen …</option>${jobs.map((x,k)=>`<option value="${k}" ${S.jm[j]==String(k)?'selected':''}>${x[0]}</option>`).join('')}</select></div>`).join('');
+$('match').addEventListener('change',e=>{const s=e.target;S.jm[s.dataset.j]=s.value;s.classList.remove('r','f');save()});
+$('check8').addEventListener('click',()=>{
+  let r=0;document.querySelectorAll('#match select').forEach(s=>{const ok=s.value!==''&&+s.value===+s.dataset.j;if(ok)r++;s.classList.toggle('r',ok);s.classList.toggle('f',!ok)});
+  S.score8=r;save();
+  $('fb8').innerHTML=r==jobs.length?'<p class="fb ok">Alles richtig.</p>':`<p class="fb no">${r} von ${jobs.length} richtig.</p>`;
+});
+
+// Schritt 4 Liste
+function lists(){
+  for(const k of ['M','H'])$('list'+k).innerHTML=S[k].length?S[k].map((t,i)=>`<li><span>${esc(t)}</span><button type="button" data-del="${k}${i}" aria-label="Entfernen">✕</button></li>`).join(''):'<li class="empty" style="background:none">Noch keine Tätigkeit</li>';
+}
+function add(k){const v=$('act').value.trim();if(!v){$('act').focus();return}S[k].push(v);$('act').value='';save();lists();nav();$('act').focus()}
+$('addM').addEventListener('click',()=>add('M'));
+$('addH').addEventListener('click',()=>add('H'));
+$('act').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();add('H')}});
+document.querySelector('.cols').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const k=b.dataset.del[0],i=+b.dataset.del.slice(1);S[k].splice(i,1);save();lists();nav()});
+lists();
+
+// Schritt 4
+$('gap').innerHTML=gaps.map((g,i)=>g[1]?`${g[0]} <select data-g="${i}" aria-label="Lücke ${i+1}"><option value="">…</option>${g[1].map((o,j)=>`<option value="${j}" ${S.g[i]==String(j)?'selected':''}>${o}</option>`).join('')}</select>`:g[0]).join(' ');
+$('gap').addEventListener('change',e=>{const s=e.target;S.g[s.dataset.g]=s.value;s.classList.remove('r','f');save()});
+$('check4').addEventListener('click',()=>{
+  let r=0,t=0;
+  document.querySelectorAll('#gap select').forEach(s=>{t++;const ok=s.value!==''&&+s.value===gaps[s.dataset.g][2];if(ok)r++;s.classList.toggle('r',ok);s.classList.toggle('f',!ok)});
+  S.rule=r==t;save();
+  $('fb4').innerHTML=r==t?'<p class="fb ok">Alles richtig. Diese Regel gilt für alle Berufe, die ihr untersucht habt.</p>':`<p class="fb no">${r} von ${t} Lücken richtig. Rot markierte Lücken noch einmal überlegen.</p>`;
+});
+$('scale').innerHTML=scaleL.map((l,i)=>`<label><input type="radio" name="urteil" value="${l}" ${S.urteil==l?'checked':''}><span>${l}</span></label>`).join('');
+$('scale').addEventListener('change',e=>{S.urteil=e.target.value;save();nav()});
+
+// Schritt 7
+function name(){return S.beruf=='eigen'?(S.eigen||'Mein Wunschberuf'):(S.beruf||'')}
+function rows(){
+  return [['Tätigkeiten früher',S.frueher],['Tätigkeiten heute',S.heute],['Neue Technik',S.technik],['Neue Anforderungen',S.anf],['Automatisierungspotenzial',S.pct!=null&&S.pct!==''?S.pct+' % (laut Job-Futuromat)':''],['Könnte eine Maschine übernehmen',S.M.join(', ')],['Bleibt beim Menschen',S.H.join(', ')],['Warum?',S.warum],['Mein Urteil',S.urteil?'Der Beruf wird durch Technik: '+S.urteil:''],['Begründung',S.begr],['Fallbeispiel: Frau Yilmaz sollte …',S.opts.map(i=>opts[i]).join('; ')],['Begründung zum Fall',S.fallbegr],['Ergebnisse der Übungen',`Mensch oder Maschine: ${S.score1??'–'}/${items.length} · Wahr oder falsch: ${S.score2??'–'}/${wf.length} · Interessen: ${S.score5??'–'}/${who.length} · Regel: ${S.rule?'richtig':'noch nicht richtig'}`]];
+}
+function steckbrief(){
+  const n=name();
+  $('sb').innerHTML=`<div class="t"><h3>${n?esc(n):'Noch kein Beruf gewählt'}</h3><p>Steckbrief: Berufe im Wandel</p></div><dl>${rows().map(r=>{const v=(r[1]||'').trim(),miss=!v||v.includes('…');return `<dt>${r[0]}</dt><dd class="${miss?'miss':''}">${miss&&!v?'fehlt noch':esc(v)}</dd>`}).join('')}</dl>`;
+}
+$('copy').addEventListener('click',async()=>{
+  const t='STECKBRIEF: '+(name()||'—')+'\n\n'+rows().map(r=>r[0]+': '+((r[1]||'').trim()||'—')).join('\n');
+  try{await navigator.clipboard.writeText(t);$('fb5').innerHTML='<p class="fb ok">Kopiert. Du kannst den Text jetzt einfügen, z. B. in eine Nachricht oder ein Dokument.</p>'}
+  catch(e){$('fb5').innerHTML='<p class="fb no">Kopieren hat nicht geklappt. Mache bitte einen Screenshot vom Steckbrief.</p>'}
+});
+$('reset').addEventListener('click',()=>{$('modal').hidden=false;$('no').focus()});
+$('no').addEventListener('click',()=>{$('modal').hidden=true});
+$('yes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+
+// Timer
+let left=S.left!=null?S.left:1800,run=null;
+function show(){const a=Math.abs(left),m=Math.floor(a/60),s=a%60;$('clock').textContent=(left<0?'-':'')+m+':'+String(s).padStart(2,'0');$('timer').classList.toggle('over',left<0)}
+$('tbtn').addEventListener('click',()=>{
+  if(run){clearInterval(run);run=null;$('tbtn').textContent='Weiter'}
+  else{run=setInterval(()=>{left--;S.left=left;save();show()},1000);$('tbtn').textContent='Pause'}
+});
+show();
+
+cards();if(S.checked1)check1();go(S.step);
+}
+</script>
+</body>
+</html>
